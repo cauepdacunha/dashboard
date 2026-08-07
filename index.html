@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Dashboard de Clima</title>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Dashboard do Clima</h1>
+    </header>
+
+    <main>
+        <p id="mensagem-status" class="status">Buscando sua localização...</p>
+
+        <section class="clima_atual" id="clima-atual" hidden>
+            <h2 class="cidade">--</h2>
+            <p class="condicao">--</p>
+            <p class="temperatura">--°C</p>
+        </section>
+
+        <section class="previsao" id="previsao" hidden>
+            <h2>Próximos dias</h2>
+            <div class="previsao-lista"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+    padding: 24px;
+    text-align: center;
+    background: linear-gradient(to bottom, #4a90e2, #87ceeb);
+    transition: background 0.6s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Fundos por categoria de clima --- */
+body.clima-sol {
+    background: linear-gradient(to bottom, #ff9966, #ffd452);
+}
+
+body.clima-nuvens {
+    background: linear-gradient(to bottom, #757f9a, #d7dde8);
+}
+
+body.clima-chuva {
+    background: linear-gradient(to bottom, #3a6073, #16222a);
+}
+
+body.clima-neve {
+    background: linear-gradient(to bottom, #83a4d4, #b6fbff);
+}
+
+body.clima-tempestade {
+    background: linear-gradient(to bottom, #232526, #414345);
+}
+
+/* --- Animação de chuva --- */
+.gota {
+    position: absolute;
+    top: -10px;
+    width: 2px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.5);
+    animation: cair linear infinite;
+    pointer-events: none;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* --- Animação de neve --- */
+.floco {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    animation: nevar linear infinite;
+    pointer-events: none;
+}
+
+@keyframes nevar {
+    to {
+        transform: translateY(110vh) translateX(20px);
+    }
+}
+
+.header {
+    margin-bottom: 24px;
+    z-index: 1;
+}
+
+.header h1 {
+    color: #fff;
+    font-size: 1.8rem;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+}
+
+.status {
+    color: #fff;
+    font-size: 1rem;
+}
+
+.status.erro {
+    background: rgba(255, 255, 255, 0.9);
+    color: #b00020;
+    padding: 12px 20px;
+    border-radius: 12px;
+}
+
+.clima_atual {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 16px;
+    padding: 32px 48px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    width: 100%;
+}
+
+.cidade {
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: #555;
+}
+
+.condicao {
+    margin: 8px 0;
+    color: #777;
+}
+
+.temperatura {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #222;
+}
+
+.previsao {
+    width: 100%;
+}
+
+.previsao h2 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.previsao-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.previsao-dia {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 70px;
+    text-align: center;
+}
+
+.previsao-dia .dia {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 480px) {
+    .clima_atual {
+        padding: 24px 32px;
+    }
+
+    .temperatura {
+        font-size: 3rem;
+    }
+
+    .previsao-dia {
+        min-width: 60px;
+        padding: 12px;
+    }
+}
